@@ -8,6 +8,7 @@
 body {
   background: #f8f8f8;
   color: #222;
+  overflow-x: hidden; /* Prevents unwanted horizontal scrolling on mobile */
 }
 
 /* HEADER */
@@ -30,6 +31,7 @@ nav a {
   color: white;
   margin-left: 20px;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 nav a:hover {
@@ -43,17 +45,31 @@ nav a:hover {
   url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5");
   background-size: cover;
   background-position: center;
-  text-align: center;
   color: white;
-  padding-top: 180px;
+  
+  /* Flexbox automatically keeps text perfectly centered on all devices */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
 }
 
 .hero h1 {
   font-size: 48px;
+  text-align: center;
 }
 
 .hero p {
-  margin: 15px 0;
+  margin: 15px 0 25px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .btn {
@@ -65,6 +81,11 @@ nav a:hover {
   margin: 10px;
   border-radius: 4px;
   font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn.outline {
@@ -75,7 +96,7 @@ nav a:hover {
 
 /* SECTION */
 .section {
-  padding: 60px 40px;
+  padding: 60px 20px;
   text-align: center;
 }
 
@@ -128,16 +149,17 @@ nav a:hover {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px dashed #ccc;
-  padding: 10px 0;
+  padding: 12px 0;
 }
 
 .order-btn {
   background: #25D366;
   color: white;
-  padding: 4px 10px;
+  padding: 6px 12px;
   font-size: 13px;
   border-radius: 4px;
   text-decoration: none;
+  font-weight: bold;
 }
 
 .center {
@@ -154,22 +176,51 @@ footer {
   background: #000;
   color: white;
   text-align: center;
-  padding: 15px;
+  padding: 20px;
 }
 
-/* MOBILE */
+footer p {
+  margin: 5px 0;
+}
+
+/* MOBILE RESPONSIVENESS */
 @media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 15px 20px;
+  }
+
+  nav a {
+    margin: 0 10px; /* Removes left-only margin imbalance on mobile */
+  }
+
+  .hero h1 {
+    font-size: 32px; /* Smaller font so text doesn't overflow mobile screens */
+  }
+
   .menu-item,
   .menu-item.reverse {
     flex-direction: column;
     text-align: center;
+    gap: 20px;
+  }
+
+  .menu-item img {
+    width: 100%;
+    max-width: 350px;
   }
 
   .menu-text {
     text-align: center;
+    width: 100%;
   }
 
-  header {
-    flex-direction: column;
+  .menu-text li {
+    flex-direction: column; /* Stacks food title, price, and button cleanly on mobile */
+    gap: 8px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
   }
 }
