@@ -1,0 +1,175 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f8f8f8;
+  color: #222;
+}
+
+/* HEADER */
+header {
+  background: #111;
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #f4b400;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #f4b400;
+}
+
+/* HERO */
+.hero {
+  height: 90vh;
+  background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+  url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5");
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  color: white;
+  padding-top: 180px;
+}
+
+.hero h1 {
+  font-size: 48px;
+}
+
+.hero p {
+  margin: 15px 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #f4b400;
+  color: black;
+  text-decoration: none;
+  margin: 10px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.btn.outline {
+  background: transparent;
+  border: 2px solid #f4b400;
+  color: #f4b400;
+}
+
+/* SECTION */
+.section {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.section h2 {
+  margin-bottom: 40px;
+  font-size: 32px;
+}
+
+.dark {
+  background: #111;
+  color: white;
+}
+
+/* MENU */
+.menu-item {
+  display: flex;
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto 60px;
+  align-items: center;
+}
+
+.menu-item img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.menu-item.reverse {
+  flex-direction: row-reverse;
+}
+
+.menu-text {
+  flex: 1;
+  text-align: left;
+}
+
+.menu-text h3 {
+  color: #f4b400;
+  margin-bottom: 15px;
+}
+
+.menu-text ul {
+  list-style: none;
+}
+
+.menu-text li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #ccc;
+  padding: 10px 0;
+}
+
+.order-btn {
+  background: #25D366;
+  color: white;
+  padding: 4px 10px;
+  font-size: 13px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.center {
+  margin-top: 30px;
+}
+
+.whatsapp {
+  background: #25D366;
+  color: white;
+}
+
+/* FOOTER */
+footer {
+  background: #000;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .menu-item,
+  .menu-item.reverse {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu-text {
+    text-align: center;
+  }
+
+  header {
+    flex-direction: column;
+  }
+}
